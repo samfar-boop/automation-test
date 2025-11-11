@@ -1,0 +1,37 @@
+name: "Open Tabs on Mac via SSH"
+
+on:
+  schedule:
+    # 7:30 AM Australia/Sydney AEST: UTC+10 (April - Early October)
+    - cron: '30 21 * 4-9 *'
+    # 7:30 AM Australia/Sydney AEDT: UTC+11 (October - Early April)
+    - cron: '30 20 * 10-3 *'
+
+jobs:
+  open-tabs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Open Chess Tab"
+        uses: appleboy/ssh-action@v0.1.11
+        with:
+          host: ${{ secrets.MY_PC_IP }}
+          username: ${{ secrets.MY_PC_USER }}
+          key: ${{ secrets.MY_PC_SSH_KEY }}
+          script: |
+            open "https://www.chess.com/home"
+      - name: "Open Polytrack Tab"
+        uses: appleboy/ssh-action@v0.1.11
+        with:
+          host: ${{ secrets.MY_PC_IP }}
+          username: ${{ secrets.MY_PC_USER }}
+          key: ${{ secrets.MY_PC_SSH_KEY }}
+          script: |
+            open "https://www.kodub.com/apps/polytrack"
+      - name: "Open YouTube Tab"
+        uses: appleboy/ssh-action@v0.1.11
+        with:
+          host: ${{ secrets.MY_PC_IP }}
+          username: ${{ secrets.MY_PC_USER }}
+          key: ${{ secrets.MY_PC_SSH_KEY }}
+          script: |
+            open "https://www.youtube.com/"
